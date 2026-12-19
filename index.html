@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Map Studio</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-D88GMVcN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-zs6eXjus.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Excel Map Studio</h1>
+  <label class="button primary">Import Excel<input type="file" id="import-file" accept=".xlsx"></label>
+  <label class="button">Open project<input type="file" id="project-file" accept=".json,.mapproject"></label>
+  <button type="button" id="save-project">Save project</button>
+  <span class="spacer"></span>
+  <span class="group" role="group" aria-label="Save the map as a file">
+    <span>Save map as</span>
+    <button type="button" data-export="png">PNG</button>
+    <button type="button" data-export="jpeg">JPEG</button>
+    <button type="button" data-export="pdf">PDF</button>
+  </span>
+</header>
+<p id="message" class="message" role="alert" hidden></p>
+
+<main>
+  <aside class="left">
+    <section aria-labelledby="maps-title">
+      <h2 id="maps-title">Maps</h2>
+      <ul id="maps" class="maps"></ul>
+    </section>
+    <section aria-labelledby="filters-title">
+      <div class="head"><h2 id="filters-title">Filters</h2><button type="button" id="clear-filters" class="link" hidden>Clear all</button></div>
+      <input type="search" id="search" placeholder="Type to filter the map" aria-label="Type to filter the map">
+      <p id="count" class="note" role="status"></p>
+      <div id="filters"></div>
+    </section>
+  </aside>
+
+  <div class="stage">
+    <div id="map" role="region" aria-label="Map"></div>
+    <div class="pad" role="group" aria-label="Move the 3D view">
+      <button type="button" data-turn="up" aria-label="Tilt up" title="Tilt up">&#9650;</button>
+      <button type="button" data-turn="left" aria-label="Turn left" title="Turn left">&#9664;</button>
+      <button type="button" data-turn="fit" aria-label="Show all points" title="Show all points">All</button>
+      <button type="button" data-turn="right" aria-label="Turn right" title="Turn right">&#9654;</button>
+      <button type="button" data-turn="down" aria-label="Tilt down" title="Tilt down">&#9660;</button>
+    </div>
+  </div>
+
+  <aside class="right">
+    <section aria-labelledby="look-title">
+      <h2 id="look-title">Look</h2>
+      <div class="switch" role="radiogroup" aria-label="Show data as">
+        <label><input type="radio" name="mode" value="bars"><span>3D bars</span></label>
+        <label><input type="radio" name="mode" value="bubbles"><span>Bubbles</span></label>
+      </div>
+      <label class="field">Size<input type="range" id="size" min="20" max="120"></label>
+      <label class="check"><input type="checkbox" data-style="labels">Show labels</label>
+      <label class="check"><input type="checkbox" data-style="showValues">Show values in labels</label>
+      <label class="check"><input type="checkbox" data-style="bold">Bold labels</label>
+    </section>
+    <section aria-labelledby="point-title">
+      <h2 id="point-title">One point</h2>
+      <select id="point" aria-label="Choose a point"></select>
+      <div id="point-edit" hidden>
+        <label class="field">Color<input type="color" id="point-color"></label>
+        <label class="check"><input type="checkbox" id="point-bold">Bold label</label>
+        <button type="button" id="point-reset" class="link">Undo changes to this point</button>
+      </div>
+    </section>
+    <section aria-labelledby="colors-title">
+      <h2 id="colors-title">Colors</h2>
+      <div id="colors" class="colors"></div>
+    </section>
+    <section aria-labelledby="columns-title">
+      <h2 id="columns-title">Columns</h2>
+      <div id="columns"></div>
+    </section>
+  </aside>
+</main>
+
+<dialog id="sheet-dialog" aria-labelledby="sheet-title">
+  <form method="dialog">
+    <h2 id="sheet-title">Which sheet should go on the map?</h2>
+    <select id="sheet" aria-label="Sheet"></select>
+    <div class="actions"><button value="cancel">Cancel</button><button value="ok" class="primary">Add map</button></div>
+  </form>
+</dialog>
+</body>
+</html>
